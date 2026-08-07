@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { fadeLeft, fadeRight, fadeUp, staggerContainer, viewportOnce } from "@/lib/motion";
 import { useCountUp } from "@/hooks/useCountUp";
@@ -91,23 +90,14 @@ export function About() {
             />
             <div className="relative overflow-hidden rounded-2xl border border-[var(--color-accent)]/20 bg-[var(--color-surface)]">
               <div className="relative aspect-[4/5] w-full">
-                {/* Placeholder gradient while real photo is unavailable */}
-                <div
-                  className="absolute inset-0 flex items-center justify-center"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, #1a0a00 0%, #2a1000 50%, #0a0a0a 100%)",
-                  }}
-                >
-                  <span className="text-8xl opacity-20">🎬</span>
-                </div>
-                <Image
-                  src="/portrait.jpg"
-                  alt="Satyam editing a product ad video in his studio"
-                  fill
-                  className="object-cover"
-                  onError={() => {}} // Silently falls back to gradient placeholder
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                <video
+                  src="/aboutme.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="absolute inset-0 h-full w-full object-cover"
+                  aria-label="Satyam working in his video editing studio"
                 />
               </div>
 
